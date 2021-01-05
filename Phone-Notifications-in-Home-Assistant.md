@@ -1,4 +1,5 @@
 Add this to your home assistant automation YAML to send notifications on new requests:
+Please remember to edit the service notify.mobile_app_YOURDEVICE
 ```
 alias: Notify Phone on Overseerr Requests
 description: Notifies your Phone when a new Overseerr request comes in
@@ -8,7 +9,7 @@ trigger:
     above: '0'
 condition: []
 action:
-  - service: notify.mobile_app_pixel_5
+  - service: notify.mobile_app_YOURDEVICE
     data:
       title: Pending Plex Request
       message: >-
