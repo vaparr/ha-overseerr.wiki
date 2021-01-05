@@ -1,4 +1,4 @@
-Add this to your home assistant configuration YAML to send notifications on new requests:
+Add this to your home assistant configuration automatoin YAML to send notifications on new requests:
 ```
 alias: Notify Phone on Overseerr Requests
 description: Notifies your Phone when a new Overseerr request comes in
