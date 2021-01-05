@@ -1,6 +1,5 @@
-Add this to your home assistant automation YAML to send notifications on new requests:
-
 ## Android Device: 
+Add this to your home assistant automation YAML to send notifications on new requests:
 
 Please remember to edit the service notify.mobile_app_YOURDEVICE
 ```
