@@ -21,12 +21,15 @@ action:
         {{state_attr('sensor.overseerr_pending_requests','last_request_username')}}
         and requires approval.
       data:
+        image: >
+          {{state_attr('sensor.overseerr_pending_requests','last_request_poster')}}
         actions:
           - action: approve
             title: Approve Request
           - action: deny
             title: Deny Request
 mode: single
+
 ```
 Add this to invoke the action selected above:
 ```
