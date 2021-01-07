@@ -14,14 +14,23 @@ action:
   - service: notify.mobile_app_YOURDEVICE
     data:
       title: Pending Plex Request
-      message: >-
-        {{state_attr('sensor.overseerr_pending_requests','last_request_title')}}
-        ({{state_attr('sensor.overseerr_pending_requests','last_request_type')}})
-        was requested by
-        {{state_attr('sensor.overseerr_pending_requests','last_request_username')}}
-        and requires approval.
+      message: >
+        {% if
+        state_attr('sensor.overseerr_pending_requests','last_request_type') ==
+        'movie' %}
+          <b>{{state_attr('sensor.overseerr_pending_requests','last_request_title')}}</b> was requested by <b>{{state_attr('sensor.overseerr_pending_requests','last_request_username')}}</b> and requires approval.
+        {% elif
+        state_attr('sensor.overseerr_pending_requests','last_request_type') ==
+        'tv'%}
+          <b>{{state_attr('sensor.overseerr_pending_requests','last_request_title')}}</b> ({{state_attr('sensor.overseerr_pending_requests','last_request_num_seasons')}} out of {{state_attr('sensor.overseerr_pending_requests','last_request_total_seasons')}} seasons with {{state_attr('sensor.overseerr_pending_requests','last_request_episode_count')}} episodes) was requested by <b>{{state_attr('sensor.overseerr_pending_requests','last_request_username')}}</b> and requires approval.
+        {% endif %}
       data:
-        image: >
+        ledcColor: '#a387ff'
+        color: '#a387ff'
+        channel: Overseerr
+        tag: |
+          {{state_attr('sensor.overseerr_pending_requests','last_request_id')}}
+        icon_url: >
           {{state_attr('sensor.overseerr_pending_requests','last_request_poster')}}
         actions:
           - action: approve
@@ -29,6 +38,7 @@ action:
           - action: deny
             title: Deny Request
 mode: single
+
 
 ```
 Add this to invoke the action selected above:
@@ -49,7 +59,7 @@ action:
   - service: overseerr.update_request
     data_template:
       request_id: |
-        {{state_attr('sensor.overseerr_pending_requests','last_request_id')}}
+        {{trigger.event.data.tag}}
       new_status: |
         {% if trigger.event.data.action == 'approve' %}
           approve
@@ -57,6 +67,7 @@ action:
           decline
         {% endif %}
 mode: single
+
 ```
 
 ## IOS Device: 
